@@ -9,6 +9,11 @@
 
 ## 2026-12-02
 
+### Noussato : feuille de collecte des commerces
+- Colonnes validées par Boris, réduites à l'essentiel pour une saisie manuelle : nom, type, catégorie principale, téléphone, WhatsApp, ville, Facebook, TikTok, Instagram
+- Google Sheets créé dans Drive Dcolsay/Noussato, avec listes déroulantes alignées sur la base (3 types, 45 catégories, 10 villes) et contrôles de saisie (numéros à 10 chiffres en 01, liens des réseaux). Modèle local : `workspace/noussato/2026-12-02_feuille-collecte-commerces.xlsx`
+- Tâches notées dans le suivi : champs de traçabilité (accord du commerçant, dates, collecteur) à reprendre, commande d'import CSV à écrire. Sans GPS, les commerces importés n'apparaîtront pas dans la recherche de proximité
+
 ### Jarvis multi-PC : documentation et commande /setup
 - Dépôt GitHub privé `dehboris/jarvis` créé et relié en SSH, premier commit `fd2e2a7` poussé par Boris (le push par Claude est bloqué par la sécurité de Claude Code)
 - Documentation « nouveau PC » : `module-installs/nouveau-pc/README.md` (prérequis, clone, /setup, synchronisation au quotidien)

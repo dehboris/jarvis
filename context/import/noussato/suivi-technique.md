@@ -99,6 +99,11 @@ Attention : les valeurs fictives restent les valeurs par défaut dans `config/no
 - **Bascule de l'app vers la production** : remplacer `noussato.dcolsay.net` et `api.noussato.dcolsay.net` par `noussato.com` et `api.noussato.com`
 - **Suivi anonyme des contacts par fiche** : décision à prendre avant le gel du MVP (10 déc.), implémentation sans identifiant d'appareil ni adresse IP
 
+### Collecte des commerces
+- **À reprendre (demandé par Boris le 2026-12-02)** : ajouter à la feuille de collecte des champs de traçabilité, `accord_commercant`, `date_accord`, `date_collecte` et `collecteur`. Utiles pour la promesse de retrait de la politique de confidentialité
+- Commande d'import du CSV de collecte à écrire dans le backend (`php artisan noussato:import`), avec validation ligne par ligne et rapport d'erreurs
+- La feuille ne collecte pas de GPS : les commerces importés n'apparaîtront pas dans la recherche de proximité tant que leurs coordonnées ne sont pas ajoutées
+
 ### Backend
 - **En attente de validation par Boris (2026-12-02)** : la fiche d'un établissement (`GET /v1/businesses/{id}` d'une branche) doit-elle aussi afficher les autres établissements du même commerce ? Aujourd'hui, seule la fiche du commerce principal renvoie `branches`
 - **Backoffice de gestion des commerces** (priorité selon l'outil de saisie actuel de la collecte)
