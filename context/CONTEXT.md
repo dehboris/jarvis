@@ -74,8 +74,15 @@ Je mène trois activités en parallèle :
   - Planning de publication : comptes stores du 1 au 6 déc, gel du MVP et site vitrine en ligne avec vraie politique de confidentialité avant le 12 déc, tests et fiches stores du 12 au 17 déc, soumission le 18 déc, marge jusqu'au 31 déc
   - Trajectoire 2027 validée temporairement : fin juin 30 000 commerces / 20 000 téléchargements, fin sept. 120 000 / 50 000, fin déc. 300 000 / 100 000
   - Stack : backend, API et site vitrine en Laravel + PostgreSQL, app mobile en Flutter. Domaine et emails chez LWS, **VPS de production Gandi à commander** (France), **Cloudflare validé** pour le DNS, la sécurité et les statistiques de trafic. Responsable du traitement des données : Dcolsay SARL
-  - **Site vitrine (noussato.com) :** les 6 pages sont finalisées sur la branche `feature/site-vitrine-v1`, non poussée. Reste la mise en ligne avant le 12 déc., puis le logo et les badges officiels des stores
-  - Grandes tâches ouvertes : bascule de l'app vers les domaines de production avant le 18 déc., backoffice de gestion des commerces, purge automatique des fiches retirées, déclaration APDP. Fonctionnalités reportées : badge « Vérifié », horaires d'ouverture
+  - **Site vitrine (noussato.com) :** les 6 pages sont finalisées, fusionnées dans `stage` et poussées. Reste la mise en ligne avant le 12 déc., puis le logo et les badges officiels des stores
+  - Grandes tâches ouvertes : bascule de l'app vers les domaines de production avant le 18 déc., backoffice de gestion des commerces, purge automatique des fiches retirées, déclaration APDP (dossier en cours). Fonctionnalités reportées : badge « Vérifié », horaires d'ouverture
+  - **Évolutions prévues (décidées le 2 déc., déclarées dans le dossier APDP pour ne pas refaire de dossier)** : espace commerçant en libre-service en plus de la collecte, comptes utilisateurs, avis, offre payante réglée par les commerçants seulement (pas de commande ni de paiement client), géolocalisation « près de moi » à la demande, notifications push, statistiques et suivi des plantages de l'app, correspondance entre assurances santé et pharmacies
+  - **Choix de données sensibles (2 déc.)** :
+    - pièce d'identité obligatoire pour les clients qui veulent accéder aux fonctionnalités communautaires, pour garantir un compte par personne humaine réelle. L'image est supprimée après la vérification, on garde une empreinte HMAC du numéro
+    - pièces des propriétaires conservées pendant la relation, puis 1 an après
+    - assureur santé enregistré dans le profil, facultatif, avec consentement exprès
+    - sexe et âge facultatifs, pour des statistiques agrégées seulement
+  - **Dossier APDP** : `workspace/noussato/2026-12-02_dossier-apdp-reponses.md` (v0.2, 8 informations à compléter, dont la liste des accès administrateur et les fonctionnalités communautaires à nommer)
   - **Détail technique et liste complète des tâches : `context/import/noussato/suivi-technique.md`**
   - Modèle économique envisagé : freemium côté commerçants. Offre gratuite avec infos basiques, offre payante avec plus d'informations affichées. Nécessite une audience utilisateurs forte avant de monétiser
   - MVP : pas de création de compte utilisateur (prévue plus tard)

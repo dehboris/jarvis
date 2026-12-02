@@ -93,7 +93,7 @@ Attention : les valeurs fictives restent les valeurs par défaut dans `config/no
 - ~~Basculer le DNS sur Cloudflare~~ : fait le 2026-12-02, messagerie vérifiée (`mail` en gris). Reste à tester un envoi et une réception réels sur `contact@noussato.com`
 - **Finir Cloudflare une fois le VPS en place** : `noussato.com`, `www` et `api` vers l'IP du VPS (orange), SSL « Full (strict) » avec certificat d'origine, HSTS, Bot Fight Mode, Web Analytics, limitation de débit sur l'API
 - **Laravel derrière Cloudflare** : `TrustProxies` avec les IP de Cloudflare (sinon la limitation de débit bloque tous les utilisateurs ensemble), `APP_DEBUG=false`, pare-feu du VPS limité aux IP de Cloudflare
-- ~~Mettre à jour la politique de confidentialité avec Cloudflare~~ : fait le 2026-12-02 (commit `ffc5e31` sur `stage`, non poussé). Reste à reporter Cloudflare dans les formulaires de confidentialité des stores
+- ~~Mettre à jour la politique de confidentialité avec Cloudflare~~ : fait le 2026-12-02 (commit `ffc5e31` sur `stage`, poussé, constaté le 2026-12-02). Reste à reporter Cloudflare dans les formulaires de confidentialité des stores
 
 ### Avant la soumission aux stores (18 déc.)
 - **Bascule de l'app vers la production** : remplacer `noussato.dcolsay.net` et `api.noussato.dcolsay.net` par `noussato.com` et `api.noussato.com`
@@ -114,7 +114,16 @@ Attention : les valeurs fictives restent les valeurs par défaut dans `config/no
 - Configurer chez Gandi une **rétention des sauvegardes de 30 jours**, comme annoncé dans la politique de confidentialité
 
 ### Conformité et juridique
-- **Déclaration APDP** de Noussato (pas encore engagée), qui couvre aussi le transfert des données vers la France
+- **Déclaration APDP** de Noussato : dossier de réponses en v0.2, `workspace/noussato/2026-12-02_dossier-apdp-reponses.md`. Il couvre le lancement et les évolutions prévues, ainsi que les transferts vers la France, les États-Unis (Cloudflare, Google) et le réseau mondial. **Reste à compléter :**
+  - la liste nominative des accès administrateur et leurs engagements de confidentialité
+  - les fonctionnalités communautaires futures, à nommer
+  - l'empreinte d'un compte banni (à garder ou non)
+  - le fournisseur SMS et l'agrégateur de paiement
+  - l'hébergeur de la préproduction
+  - le choix entre Sentry et Firebase
+  - le comptage anonyme des contacts
+  - le délai légal de notification des violations de données
+- Prestataire à déclarer, apparu en préparant le dossier : **Google Drive** (feuille de collecte, États-Unis). Le prévoir dans la prochaine version de la politique de confidentialité
 - Adresse `privacy@noussato.com` (plus tard, pour remplacer `contact@noussato.com` dans la politique)
 - **Conditions générales de vente** à rédiger au lancement de l'offre payante pour les commerçants
 - **Dépôt de la marque Noussato à l'OAPI** à étudier avant l'extension en Afrique de l'Ouest
@@ -132,3 +141,18 @@ Attention : les valeurs fictives restent les valeurs par défaut dans `config/no
 - **Badge « Vérifié »** : champ `is_verified` déjà en base, non affiché au lancement. Avant de l'afficher, définir ce qu'il garantit et l'ajouter aux conditions d'utilisation
 - **Horaires d'ouverture** : gérés ni par le backend ni par l'app. Information très recherchée pour la restauration. Une fois disponible, remettre « horaires » dans les textes du site
 - **Comptes utilisateurs, géolocalisation, Firebase** : chacun impose une nouvelle version de la politique de confidentialité et la mise à jour des déclarations sur les stores
+
+### Exigences techniques issues du dossier APDP (phase 2)
+
+Elles doivent suivre exactement ce qui est déclaré à l'APDP.
+
+- **Inscription :** comptes par téléphone avec code SMS. Statut « en attente » jusqu'à la validation par l'équipe pour les fiches créées par un commerçant
+- **Pièces d'identité :**
+  - stockage privé et chiffré, séparé des fichiers publics, jamais exposé par l'API
+  - rôle « vérificateur » dédié, et journal de chaque consultation
+  - pièces des clients : image supprimée automatiquement après la vérification (30 jours au plus). On garde le résultat, la date, le vérificateur et une empreinte HMAC du numéro (clé hors de la base) pour refuser les doublons
+  - pièces des propriétaires : conservées pendant la relation, puis 1 an après la clôture du compte, et ensuite purgées automatiquement
+- **Assureur santé :** champ facultatif avec une case de consentement dédiée, non précochée et révocable. Nom de l'assureur seulement, aucun historique de recherche de pharmacies rattaché au compte. Ce champ n'est jamais exposé aux pharmacies
+- **Sexe et âge :** facultatifs (tranche d'âge pour les clients), utilisés seulement en agrégé
+- **Géolocalisation :** à la demande uniquement, position arrondie à environ 100 m avant l'envoi, jamais enregistrée et **exclue des journaux** du serveur (attention aux paramètres d'URL dans les journaux Nginx et Laravel)
+- **Suppression du compte depuis l'application** (exigée par Apple et Google), et formulaire web en complément

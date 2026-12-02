@@ -9,6 +9,22 @@
 
 ## 2026-12-02
 
+### Noussato : dossier APDP et évolutions déclarées
+- Point `/projet noussato` : `stage` est à jour avec `origin/stage`, le commit de politique `ffc5e31` est déjà poussé (le suivi disait le contraire) et `stage` a 20 commits d'avance sur `main`. L'app pointe toujours vers la préproduction. Le Jarvis a 1 commit local non poussé
+- Dossier de réponses aux 11 questions de l'APDP rédigé : `workspace/noussato/2026-12-02_dossier-apdp-reponses.md` (v0.2). Il présente deux phases, le lancement et les évolutions prévues, pour ne pas avoir à refaire de dossier
+- Décisions de Boris sur les évolutions :
+  - espace commerçant en libre-service en plus de la collecte
+  - offre payante réglée par les commerçants seulement, sans commande ni paiement client
+  - comptes utilisateurs, géolocalisation à la demande, notifications push, statistiques et plantages
+  - correspondance entre assurances santé et pharmacies
+- Décisions sur les données sensibles :
+  - **pièce d'identité des clients obligatoire** pour les fonctionnalités communautaires (objectif : un compte par personne humaine réelle). L'image est supprimée après la vérification, on garde une empreinte HMAC du numéro
+  - pièces des propriétaires conservées pendant la relation, puis 1 an après
+  - assureur santé dans le profil, avec consentement exprès
+  - sexe et âge facultatifs, pour des statistiques agrégées
+- Risque signalé : l'APDP peut juger la pièce obligatoire disproportionnée. Repli prévu : pièce facultative, avec un badge « Compte vérifié » exigé pour publier un avis. Les fonctionnalités communautaires futures restent à nommer
+- Prestataire oublié dans la politique : Google Drive (feuille de collecte)
+
 ### Noussato : feuille de collecte des commerces
 - Colonnes validées par Boris, réduites à l'essentiel pour une saisie manuelle : nom, type, catégorie principale, téléphone, WhatsApp, ville, Facebook, TikTok, Instagram
 - Google Sheets créé dans Drive Dcolsay/Noussato, avec listes déroulantes alignées sur la base (3 types, 45 catégories, 10 villes) et contrôles de saisie (numéros à 10 chiffres en 01, liens des réseaux). Modèle local : `workspace/noussato/2026-12-02_feuille-collecte-commerces.xlsx`
