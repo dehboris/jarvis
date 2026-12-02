@@ -97,7 +97,7 @@ Attention : les valeurs fictives restent les valeurs par défaut dans `config/no
 
 ### Avant la soumission aux stores (18 déc.)
 - **Bascule de l'app vers la production** : remplacer `noussato.dcolsay.net` et `api.noussato.dcolsay.net` par `noussato.com` et `api.noussato.com`
-- **Suivi anonyme des contacts par fiche** : décision à prendre avant le gel du MVP (10 déc.), implémentation sans identifiant d'appareil ni adresse IP
+- **Suivi anonyme des contacts par fiche** : **validé le 2026-12-02** (déclaré dans le dossier APDP). À implémenter avant le gel du MVP, sans identifiant d'appareil ni adresse IP
 
 ### Collecte des commerces
 - **À reprendre (demandé par Boris le 2026-12-02)** : ajouter à la feuille de collecte des champs de traçabilité, `accord_commercant`, `date_accord`, `date_collecte` et `collecteur`. Utiles pour la promesse de retrait de la politique de confidentialité
@@ -114,15 +114,21 @@ Attention : les valeurs fictives restent les valeurs par défaut dans `config/no
 - Configurer chez Gandi une **rétention des sauvegardes de 30 jours**, comme annoncé dans la politique de confidentialité
 
 ### Conformité et juridique
-- **Déclaration APDP** de Noussato : dossier de réponses en v0.2, `workspace/noussato/2026-12-02_dossier-apdp-reponses.md`. Il couvre le lancement et les évolutions prévues, ainsi que les transferts vers la France, les États-Unis (Cloudflare, Google) et le réseau mondial. **Reste à compléter :**
-  - la liste nominative des accès administrateur et leurs engagements de confidentialité
-  - les fonctionnalités communautaires futures, à nommer
-  - l'empreinte d'un compte banni (à garder ou non)
-  - le fournisseur SMS et l'agrégateur de paiement
-  - l'hébergeur de la préproduction
-  - le choix entre Sentry et Firebase
-  - le comptage anonyme des contacts
-  - le délai légal de notification des violations de données
+- **Déclaration APDP** de Noussato : dossier **v1.0** finalisé le 2026-12-02, `workspace/noussato/2026-12-02_dossier-apdp-reponses.md`. Il couvre le lancement et les évolutions prévues, ainsi que les transferts vers la France, les États-Unis (Cloudflare, Google) et le réseau mondial. Modèle d'engagement de confidentialité : `workspace/noussato/2026-12-02_engagement-confidentialite.md`. **Avant le dépôt :**
+  - faire signer l'engagement à l'agent de collecte et compléter l'annexe du dossier
+  - vérifier l'article 427 du Code du numérique (notification des violations) dans le texte officiel
+  - confirmer avec le comptable la conservation des pièces comptables (10 ans)
+  - configurer les sauvegardes de 30 jours et la rotation des journaux à 6 mois
+- **Choix déclarés** :
+  - FedaPay pour l'offre payante
+  - fournisseur SMS à désigner, établi au Bénin ou dans l'UE
+  - Sentry avec hébergement UE pour les erreurs, et pas de Firebase Analytics. Firebase Cloud Messaging est le seul service Google dans l'app
+  - comptage anonyme des contacts validé
+  - accès au serveur et à la base : Boris seul
+  - avis d'un compte supprimé anonymisés
+  - comptes inactifs supprimés après 3 ans
+  - empreinte d'un compte banni gardée 1 an
+- Préproduction `noussato.dcolsay.net` : hébergée chez Gandi, à Paris (vérifié le 2026-12-02)
 - Prestataire à déclarer, apparu en préparant le dossier : **Google Drive** (feuille de collecte, États-Unis). Le prévoir dans la prochaine version de la politique de confidentialité
 - Adresse `privacy@noussato.com` (plus tard, pour remplacer `contact@noussato.com` dans la politique)
 - **Conditions générales de vente** à rédiger au lancement de l'offre payante pour les commerçants
@@ -156,3 +162,5 @@ Elles doivent suivre exactement ce qui est déclaré à l'APDP.
 - **Sexe et âge :** facultatifs (tranche d'âge pour les clients), utilisés seulement en agrégé
 - **Géolocalisation :** à la demande uniquement, position arrondie à environ 100 m avant l'envoi, jamais enregistrée et **exclue des journaux** du serveur (attention aux paramètres d'URL dans les journaux Nginx et Laravel)
 - **Suppression du compte depuis l'application** (exigée par Apple et Google), et formulaire web en complément
+- **Parrainage et récompenses :** code personnel, lien entre parrain et filleul, solde de points. Les points sont accordés seulement quand le filleul est vérifié. Jamais d'accès aux contacts du téléphone
+- **Avis d'un compte supprimé :** anonymisés (« Ancien utilisateur »). Comptes inactifs supprimés après 3 ans, après un avertissement

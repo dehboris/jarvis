@@ -24,6 +24,14 @@
   - sexe et âge facultatifs, pour des statistiques agrégées
 - Risque signalé : l'APDP peut juger la pièce obligatoire disproportionnée. Repli prévu : pièce facultative, avec un badge « Compte vérifié » exigé pour publier un avis. Les fonctionnalités communautaires futures restent à nommer
 - Prestataire oublié dans la politique : Google Drive (feuille de collecte)
+- **Dossier APDP passé en v1.0** :
+  - fonctionnalités communautaires nommées : avis et notes, parrainage et récompenses
+  - prestataires : FedaPay, fournisseur SMS à désigner (Bénin ou UE), Sentry en UE, pas de Firebase Analytics
+  - accès au serveur : Boris seul
+  - comptage anonyme des contacts validé, ce qui tranche la décision stratégique n° 1
+  - préproduction vérifiée chez Gandi, à Paris
+  - Code du numérique : notification « sans délai » à l'APDP et aux personnes, quelle que soit la gravité (article 427, à vérifier)
+- Modèle d'engagement de confidentialité rédigé : `workspace/noussato/2026-12-02_engagement-confidentialite.md`
 
 ### Noussato : feuille de collecte des commerces
 - Colonnes validées par Boris, réduites à l'essentiel pour une saisie manuelle : nom, type, catégorie principale, téléphone, WhatsApp, ville, Facebook, TikTok, Instagram

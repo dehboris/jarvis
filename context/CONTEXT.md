@@ -82,13 +82,13 @@ Je mène trois activités en parallèle :
     - pièces des propriétaires conservées pendant la relation, puis 1 an après
     - assureur santé enregistré dans le profil, facultatif, avec consentement exprès
     - sexe et âge facultatifs, pour des statistiques agrégées seulement
-  - **Dossier APDP** : `workspace/noussato/2026-12-02_dossier-apdp-reponses.md` (v0.2, 8 informations à compléter, dont la liste des accès administrateur et les fonctionnalités communautaires à nommer)
+  - **Dossier APDP** : `workspace/noussato/2026-12-02_dossier-apdp-reponses.md` (v1.0). Fonctionnalités communautaires déclarées : avis et notes, parrainage et récompenses. Prestataires retenus : FedaPay pour le paiement, Sentry (UE) pour les erreurs, pas de Firebase Analytics. Accès au serveur : Boris seul. Avant le dépôt : faire signer l'engagement de confidentialité à l'agent de collecte, vérifier l'article 427 du Code du numérique, valider les 10 ans de conservation avec le comptable
   - **Détail technique et liste complète des tâches : `context/import/noussato/suivi-technique.md`**
   - Modèle économique envisagé : freemium côté commerçants. Offre gratuite avec infos basiques, offre payante avec plus d'informations affichées. Nécessite une audience utilisateurs forte avant de monétiser
   - MVP : pas de création de compte utilisateur (prévue plus tard)
   - Indicateur clé : nombre de contacts générés (appel, WhatsApp, itinéraire). Le suivi anonyme par fiche qu'il suppose reste à confirmer formellement
   - **Décisions stratégiques en attente** (propositions du 29 nov., à rappeler à chaque point Noussato jusqu'à ce qu'elles soient tranchées) :
-    1. **Suivi anonyme des vues et contacts par fiche** (appel, WhatsApp, itinéraire) : nécessaire pour mesurer les 500 contacts/semaine. **À trancher avant le 10 déc.**, sinon il faudra soumettre une nouvelle version après la publication
+    1. ~~Suivi anonyme des vues et contacts par fiche~~ : **validé le 2 déc.** (déclaré dans le dossier APDP), à implémenter avant le gel du MVP
     2. **Seuil de monétisation** : le calculer à partir du prix de l'offre payante commerçant
     3. **Rétention du développeur mobile** (70 000 FCFA) : parts, prime à la livraison. Sensible vu la soumission du 18 déc.
   - Charte couleur : jaune `#ffea58` et noir `#000000` (noir du logo) dominants, blanc `#ffffff` en complément. À appliquer partout (site, app, supports de communication)
