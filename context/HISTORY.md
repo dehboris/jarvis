@@ -9,6 +9,12 @@
 
 ## 2026-12-02
 
+### Jarvis multi-PC : documentation et commande /setup
+- Dépôt GitHub privé `dehboris/jarvis` créé et relié en SSH, premier commit `fd2e2a7` poussé par Boris (le push par Claude est bloqué par la sécurité de Claude Code)
+- Documentation « nouveau PC » : `module-installs/nouveau-pc/README.md` (prérequis, clone, /setup, synchronisation au quotidien)
+- Nouvelle commande `/setup` : synchronisation, création et vérification du `.env`, PHP, Flock (enregistrement dans Claude Code après accord), test des serveurs MCP, bilan
+- Décision : `/prime` et `/projet` synchronisent le Jarvis au démarrage (`git pull --ff-only` s'il n'y a pas de modification locale). Procédure commune décrite dans CLAUDE.md
+
 ### Outils : Laravel Boost disponible depuis le Jarvis
 - Boost n'était chargé que dans les sessions ouvertes dans `noussato-base`. Ajouté au `.mcp.json` du Jarvis sous le nom `laravel-boost-noussato`, pour qu'il suive le dossier Jarvis sur tous les PC (dépôt au même chemin requis)
 - Les dépôts ne sont pas au même chemin sur tous les PC : chemins déplacés dans un `.env` à la racine du Jarvis (`NOUSSATO_BACKEND_PATH`, `NOUSSATO_MOBILE_PATH`, modèle `.env.example`), une variable système du même nom primant. Boost passe par le lanceur `.claude/mcp-laravel-boost.php`, et les vérifications de `/projet noussato` lisent aussi ces variables. Règle ajoutée à CLAUDE.md : aucun chemin de dépôt en dur dans le Jarvis

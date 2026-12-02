@@ -21,7 +21,9 @@ Projet demandé : **$ARGUMENTS**
 
 ### Étape 1 : Charger le contexte du projet
 
-Lis, dans cet ordre :
+Avant tout, applique la procédure « Synchronisation Git du Jarvis » de `CLAUDE.md`, pour lire la dernière version faite sur l'autre PC. Mentionne le résultat en une ligne dans « État technique ».
+
+Lis ensuite, dans cet ordre :
 1. `CLAUDE.md` et la **section du projet** dans `context/CONTEXT.md` (objectifs, statut, stratégie)
 2. Tous les fichiers de `context/import/<nom>/`, en commençant par `suivi-technique.md`
 3. Les entrées de `context/HISTORY.md` qui concernent le projet (les 2 ou 3 plus récentes)

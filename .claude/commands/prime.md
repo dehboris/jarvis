@@ -8,6 +8,10 @@
 
 Quand je lance `/prime` au début d'une session, exécute la séquence suivante :
 
+### Étape 0 : Synchroniser le Jarvis
+
+Applique la procédure « Synchronisation Git du Jarvis » de `CLAUDE.md` **avant** de lire le contexte, pour lire la dernière version faite sur l'autre PC. Mentionne le résultat en une ligne dans le résumé.
+
 ### Étape 1 : Charger le contexte
 
 Lis dans cet ordre, en intégralité :

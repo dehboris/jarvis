@@ -81,11 +81,14 @@ Une fois que je confirme, Claude met à jour le fichier en question et ajoute un
 │   │   ├── prime.md             # /prime pour démarrer une session
 │   │   ├── update.md            # /update pour mettre à jour le contexte
 │   │   ├── morning.md           # /morning pour démarrer la journée
-│   │   └── projet.md            # /projet <nom> pour une session sur un projet
+│   │   ├── projet.md            # /projet <nom> pour une session sur un projet
+│   │   └── setup.md             # /setup pour configurer un nouveau PC
+│   ├── mcp-laravel-boost.php    # Lanceur des serveurs Boost (lit le .env)
 │   └── skills/
 │       └── recherche-actualites/ # Skill veille personnalisée
 └── module-installs/
-    └── jarvis-install/          # Module d'installation initial
+    ├── jarvis-install/          # Module d'installation initial
+    └── nouveau-pc/              # Démarrer le Jarvis sur un nouveau PC
 ```
 
 | Dossier | Utilité |
@@ -112,8 +115,20 @@ Mes dépôts de code ne sont pas au même endroit sur tous mes PC. Leurs chemins
 - Claude ne doit **jamais écrire un chemin de dépôt en dur** dans les fichiers du Jarvis : il cite la variable (ex. `NOUSSATO_BACKEND_PATH`) et lit sa valeur dans le `.env` au moment d'agir
 - Les serveurs Boost passent par `.claude/mcp-laravel-boost.php <VARIABLE>`, qui lit le chemin puis lance `php artisan boost:mcp` dans le dépôt
 - Le Jarvis est synchronisé entre mes PC avec Git (dépôt **privé** sur GitHub, branche `main`) : `.env` est exclu par `.gitignore`, seul `.env.example` est versionné. La règle « jamais de commit ni de push sans mon accord » s'applique aussi à ce dépôt
-- **Nouveau PC** : copier `.env.example` en `.env` et adapter les chemins
+- **Nouveau PC** : suivre `module-installs/nouveau-pc/README.md` (clone du dépôt), puis lancer `/setup`
 - **Nouveau projet** (ex. Belehoun) : ajouter sa variable dans `.env.example` et `.env`, puis, s'il utilise Boost, une entrée `laravel-boost-<projet>` dans `.mcp.json` sur le même modèle
+
+### Synchronisation Git du Jarvis
+
+Procédure exécutée au démarrage par `/prime`, `/projet` et `/setup` :
+
+1. `git fetch origin` (en cas d'échec réseau ou d'authentification, le signaler en une ligne et continuer)
+2. Comparer `main` et `origin/main`, et regarder les modifications locales (`git status --short`)
+3. **En retard, sans modification locale** : `git pull --ff-only`, puis dire en une ligne combien de commits ont été récupérés. Si des fichiers de contexte ont changé, les relire avant de continuer
+4. **En retard, avec des modifications locales, ou branches divergentes** : ne pas tirer. Le signaler et me laisser décider
+5. **En avance** (commits locaux non poussés) : le signaler, pour que je pousse
+
+Un pull ne crée aucun commit : il n'a pas besoin de mon accord. Commit et push restent soumis à mon accord.
 
 ### Règle d'or : inputs et outputs
 
@@ -149,6 +164,12 @@ Mes dépôts de code ne sont pas au même endroit sur tous mes PC. Leurs chemins
 `/prime` reste la commande générale. `/projet` charge en plus le détail du projet : sa section de CONTEXT.md, son dossier `context/import/<nom>/` (dont `suivi-technique.md`), ses entrées d'historique et la liste de ses livrables. Il exécute aussi les vérifications de la rubrique « À vérifier au démarrage » (état Git, jalons de l'agenda), puis présente un point court : prochaine échéance, urgences, décisions en attente, état technique.
 
 Pour un nouveau projet, créer `context/import/<nom>/suivi-technique.md` sur le modèle de Noussato (avec mon accord pour le dossier).
+
+### /setup
+
+**Objectif :** Configurer le Jarvis sur un nouveau PC, juste après le `git clone` (voir `module-installs/nouveau-pc/README.md`), ou vérifier la configuration du PC actuel.
+
+Claude synchronise le Jarvis, crée et vérifie le `.env` (chemins des dépôts), vérifie PHP et Flock, enregistre Flock dans Claude Code après mon accord, teste les serveurs MCP, puis présente un bilan. Aucun commit ni push.
 
 ### /morning
 
