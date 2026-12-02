@@ -32,6 +32,8 @@
   - préproduction vérifiée chez Gandi, à Paris
   - Code du numérique : notification « sans délai » à l'APDP et aux personnes, quelle que soit la gravité (article 427, à vérifier)
 - Modèle d'engagement de confidentialité rédigé : `workspace/noussato/2026-12-02_engagement-confidentialite.md`
+- Version Google Docs des réponses, créée dans Drive Dcolsay/Noussato. Les notes internes en sont retirées (risques, position de repli, actions avant le dépôt), et chaque réponse est précédée de la question de l'APDP. Deux fichiers sont gardés à la demande de Boris : « (Montserrat) », la version de référence, et une première version en Arial
+- Leçon technique : sans le connecteur Google Docs, un import HTML dans Drive perd la police (tout passe en Arial). Un import Word (.docx) la conserve
 
 ### Noussato : feuille de collecte des commerces
 - Colonnes validées par Boris, réduites à l'essentiel pour une saisie manuelle : nom, type, catégorie principale, téléphone, WhatsApp, ville, Facebook, TikTok, Instagram
