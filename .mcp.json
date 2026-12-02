@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost-noussato": {
+            "command": "php",
+            "args": [
+                ".claude/mcp-laravel-boost.php",
+                "NOUSSATO_BACKEND_PATH"
+            ]
+        }
+    }
+}
