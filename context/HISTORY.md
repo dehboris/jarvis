@@ -13,6 +13,7 @@
 - Dépôt GitHub privé `dehboris/jarvis` créé et relié en SSH, premier commit `fd2e2a7` poussé par Boris (le push par Claude est bloqué par la sécurité de Claude Code)
 - Documentation « nouveau PC » : `module-installs/nouveau-pc/README.md` (prérequis, clone, /setup, synchronisation au quotidien)
 - Nouvelle commande `/setup` : synchronisation, création et vérification du `.env`, PHP, Flock (enregistrement dans Claude Code après accord), test des serveurs MCP, bilan
+- Le nouveau PC peut être sous macOS : `/setup` et la documentation ne dépendent plus de Windows (`flock` appelé depuis le PATH, emplacements par défaut pour Windows et macOS, plus de `timeout`, commandes données pour les deux systèmes). Le lanceur Boost accepte les chemins en `~`
 - Décision : `/prime` et `/projet` synchronisent le Jarvis au démarrage (`git pull --ff-only` s'il n'y a pas de modification locale). Procédure commune décrite dans CLAUDE.md
 
 ### Outils : Laravel Boost disponible depuis le Jarvis

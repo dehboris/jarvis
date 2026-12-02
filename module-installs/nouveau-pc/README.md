@@ -13,26 +13,36 @@ Le Jarvis est synchronisé entre mes PC par le dépôt Git **privé** `git@githu
 
 ---
 
+Le PC peut être sous **Windows** ou sous **macOS**. Les commandes ci-dessous se tapent dans **PowerShell** sous Windows et dans le **Terminal** sous macOS. Quand elles diffèrent, les deux versions sont données.
+
 ## 1. Prérequis (à installer à la main)
 
 | Outil | Pourquoi | Vérifier avec |
 |-------|----------|---------------|
-| **Git** | Récupérer et synchroniser le Jarvis | `git --version` |
+| **Git** | Récupérer et synchroniser le Jarvis | `git --version` (sous macOS, `xcode-select --install` l'installe s'il manque) |
 | **Clé SSH ajoutée à GitHub** | Le dépôt est privé et utilise l'adresse SSH | `ssh -T git@github.com` (doit afficher « Hi dehboris! ») |
 | **Claude** (app de bureau, onglet Code) | Faire tourner le Jarvis | |
-| **Flock** | PHP, PostgreSQL et sites locaux des projets Laravel, plus son serveur MCP | `& "$env:APPDATA\Flock\bin\flock.exe" mcp status` |
+| **Flock** ([flockphp.com](https://flockphp.com/download), Windows ou macOS) | PHP, PostgreSQL et sites locaux des projets Laravel, plus son serveur MCP | `flock mcp status` et `php -v` (les deux doivent répondre : Flock les met dans le PATH) |
 | **Les dépôts de code** (ex. `noussato-base`, `noussato-mobile`) | Travailler sur les projets depuis le Jarvis | Clonés n'importe où sur le PC : leur chemin sera indiqué au `/setup` |
 
-Sans clé SSH sur ce PC : en créer une (`ssh-keygen -t ed25519`), puis ajouter le contenu de `~/.ssh/id_ed25519.pub` dans GitHub, Settings → SSH and GPG keys.
+Sans clé SSH sur ce PC : en créer une (`ssh-keygen -t ed25519`, identique sur les deux systèmes), puis ajouter le contenu de `~/.ssh/id_ed25519.pub` dans GitHub, Settings → SSH and GPG keys.
+
+Si `flock` ne répond pas alors que Flock est installé, ouvrir un nouveau terminal. Sinon, son emplacement par défaut est `%APPDATA%\Flock\bin` (Windows) ou `~/Library/Application Support/Flock/bin` (macOS).
 
 ---
 
 ## 2. Récupérer le Jarvis
 
-Dans PowerShell, en choisissant le dossier qui convient sur ce PC :
+En choisissant le dossier qui convient sur ce PC, par exemple :
 
+Windows (PowerShell) :
 ```powershell
 git clone git@github.com:dehboris/jarvis.git D:\Claude\jarvis
+```
+
+macOS (Terminal) :
+```bash
+git clone git@github.com:dehboris/jarvis.git ~/Claude/jarvis
 ```
 
 Le dossier du Jarvis peut être à un autre endroit que sur les autres PC : rien n'y dépend de son emplacement.

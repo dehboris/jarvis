@@ -26,6 +26,12 @@ if ($path === null || $path === '') {
 
 $path = rtrim($path, '/\\');
 
+// « ~ » (macOS, Linux) : dossier personnel de l'utilisateur.
+if (str_starts_with($path, '~')) {
+    $home = getenv('HOME') ?: getenv('USERPROFILE');
+    $path = $home.substr($path, 1);
+}
+
 if (! is_file($path.'/artisan')) {
     fwrite(STDERR, "$variable pointe vers « $path », qui ne contient pas de fichier artisan.\n");
     exit(1);

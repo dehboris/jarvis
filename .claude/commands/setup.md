@@ -31,18 +31,27 @@ Appliquer la procédure « Synchronisation Git du Jarvis » de `CLAUDE.md`. Si l
 
 ### Étape 3 : PHP et Flock
 
-1. `php -v` : PHP doit être dans le PATH (normalement celui de Flock, `%APPDATA%\Flock\bin`)
-2. `"$APPDATA/Flock/bin/flock.exe" mcp status` :
+Le PC peut être sous **Windows ou macOS** : détecter le système (`uname -s`, ou `$OS` sous Windows) et n'utiliser que des commandes qui marchent sur les deux. Appeler Flock par `flock`, qui est dans le PATH quand Flock est installé. Seulement s'il n'y est pas, essayer son emplacement par défaut :
+
+| Système | Emplacement par défaut de Flock |
+|---------|--------------------------------|
+| Windows | `%APPDATA%\Flock\bin\flock.exe` |
+| macOS | `~/Library/Application Support/Flock/bin/flock` |
+
+S'il est trouvé là mais pas dans le PATH, le signaler : `php` et `flock` doivent être dans le PATH pour les serveurs MCP.
+
+1. `php -v` : PHP doit être dans le PATH (normalement celui de Flock)
+2. `flock mcp status` :
    - Flock absent : le signaler et renvoyer vers les prérequis de la documentation
-   - Claude Code « Flock not registered » : **me demander l'accord**, puis lancer `"$APPDATA/Flock/bin/flock.exe" mcp install --client claude-code`
-3. `"$APPDATA/Flock/bin/flock.exe" sites` : vérifier que chaque dépôt Laravel du `.env` est servi par Flock. Sinon, le signaler (lien possible plus tard, après accord, avec l'outil `link_site` du MCP Flock)
+   - Claude Code « Flock not registered » : **me demander l'accord**, puis lancer `flock mcp install --client claude-code`
+3. `flock sites` : vérifier que chaque dépôt Laravel du `.env` est servi par Flock. Sinon, le signaler (lien possible plus tard, après accord, avec l'outil `link_site` du MCP Flock)
 
 ### Étape 4 : Serveurs MCP du Jarvis
 
-Pour chaque serveur de `.mcp.json` qui passe par `.claude/mcp-laravel-boost.php`, tester qu'il démarre en lui envoyant une demande d'initialisation, par exemple :
+Pour chaque serveur de `.mcp.json` qui passe par `.claude/mcp-laravel-boost.php`, tester qu'il démarre en lui envoyant une demande d'initialisation (commande valable sous Windows avec le Bash de Git et sous macOS ; le serveur s'arrête seul à la fin de l'entrée, pas besoin de `timeout`) :
 
 ```bash
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"setup","version":"1"}}}' | timeout 30 php .claude/mcp-laravel-boost.php <VARIABLE>
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"setup","version":"1"}}}' | php .claude/mcp-laravel-boost.php <VARIABLE>
 ```
 
 La réponse doit contenir `"serverInfo"`. Sinon, afficher le message d'erreur du lanceur.
@@ -69,5 +78,6 @@ Format court, en français, avec tutoiement et sans tirets longs :
 ## Règles
 
 - Ne jamais écrire de chemin de dépôt en dur ailleurs que dans le `.env`
+- Dans le bilan, donner les commandes à lancer au format du système détecté (PowerShell sous Windows, Terminal sous macOS)
 - Ne jamais saisir d'identifiant, de mot de passe ou de jeton : si GitHub demande une authentification, renvoyer vers la clé SSH (prérequis de la documentation)
 - Si un élément à vérifier n'est pas prévu ici (nouveau serveur MCP, nouveau projet), le vérifier par analogie et proposer de compléter cette commande et la documentation
